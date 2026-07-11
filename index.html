@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>소화기관 미로탐험: 영양소 변신 대작전</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- Header Title -->
+    <header class="game-header">
+      <div class="logo">
+        <span class="logo-accent">소화기관 미로탐험</span>
+        <span class="logo-sub">영양소 변신 대작전</span>
+      </div>
+      <div class="stage-badge" id="current-stage-badge">입 ~ 식도 구간</div>
+    </header>
+
+    <!-- Main Game Section -->
+    <main class="game-main">
+      <!-- Left Dashboard: HUD Info -->
+      <aside class="game-dashboard" id="hud-dashboard">
+        <!-- Life Status -->
+        <div class="hud-card life-card">
+          <h3>보유 체력</h3>
+          <div class="hearts-container" id="hearts-container">
+            <!-- Dynamic hearts will be rendered here -->
+            <svg class="heart-icon active" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="heart-icon active" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="heart-icon active" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="heart-icon active" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="heart-icon active" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+
+        <!-- Digestion State (Transformation Node System) -->
+        <div class="hud-card transformation-card">
+          <h3>영양소 소화 단계</h3>
+          <div class="digestive-timeline">
+            <div class="timeline-node active" id="node-starch">
+              <div class="node-circle">녹말</div>
+              <div class="node-info">100% 크기</div>
+            </div>
+            <div class="timeline-line" id="line-starch-maltose"></div>
+            <div class="timeline-node" id="node-maltose">
+              <div class="node-circle">엿당</div>
+              <div class="node-info">50% 크기</div>
+            </div>
+            <div class="timeline-line" id="line-maltose-glucose"></div>
+            <div class="timeline-node" id="node-glucose">
+              <div class="node-circle">포도당</div>
+              <div class="node-info">25% 크기</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enzyme Inventory -->
+        <div class="hud-card inventory-card">
+          <h3>소화 효소 인벤토리</h3>
+          <ul class="enzyme-list">
+            <li class="enzyme-item locked" id="enz-amylase">
+              <span class="enzyme-indicator color-blue"></span>
+              <span class="enzyme-name">아밀레이스 (침)</span>
+              <span class="enzyme-status">미획득</span>
+            </li>
+            <li class="enzyme-item locked" id="enz-maltase">
+              <span class="enzyme-indicator color-green"></span>
+              <span class="enzyme-name">말테이스 (장액)</span>
+              <span class="enzyme-status">미획득</span>
+            </li>
+            <li class="enzyme-item locked" id="enz-sucrase">
+              <span class="enzyme-indicator color-purple"></span>
+              <span class="enzyme-name">수크레이스 (장액)</span>
+              <span class="enzyme-status">미획득</span>
+            </li>
+            <li class="enzyme-item locked" id="enz-lactase">
+              <span class="enzyme-indicator color-yellow"></span>
+              <span class="enzyme-name">락테이스 (장액)</span>
+              <span class="enzyme-status">미획득</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Timer & Stats -->
+        <div class="hud-card stats-card">
+          <div class="stat-row">
+            <span class="stat-label">탐험 시간:</span>
+            <span class="stat-value" id="game-timer">00:00</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">이동 속도:</span>
+            <span class="stat-value" id="game-speed">3.0 px/f</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Screen: Canvas and Overlays -->
+      <section class="game-screen-area">
+        <div class="canvas-container" id="canvas-container">
+          <canvas id="game-canvas" width="800" height="600"></canvas>
+
+          <!-- OVERLAY: Title / Start Screen -->
+          <div class="screen-overlay active" id="title-screen">
+            <div class="overlay-content glow-pink">
+              <h1>소화기관 미로탐험</h1>
+              <h2>영양소 변신 대작전</h2>
+              
+              <div class="story-box">
+                <p>
+                  우리는 입안에 들어온 거대한 <strong>녹말 덩어리</strong>입니다!<br>
+                  소화기관 미로를 안전하게 탈출하려면, 단계별 소화 효소를 만나 <br>
+                  더 작고 미세한 영양소(엿당을 거쳐 포도당)로 분해되어야 합니다.
+                </p>
+                <p class="warning-text">⚠️ 포도당(25% 크기)이 되어야만 소장의 융털 벽을 무사히 통과해 몸속에 흡수될 수 있습니다!</p>
+              </div>
+
+              <div class="tutorial-box">
+                <h3>🎮 게임 조작 방법</h3>
+                <ul>
+                  <li><strong>방향키 (◀, ▶, ▲, ▼)</strong> 또는 <strong>WASD 키</strong>로 이동</li>
+                  <li>좁은 미로는 엿당(50%) 이하로 작아져야 지나갈 수 있습니다.</li>
+                  <li>2단계 위벽의 <strong>빨간색 위산 웅덩이</strong>를 피하세요! 체력을 갉아먹습니다.</li>
+                </ul>
+              </div>
+
+              <button class="btn btn-start" id="btn-start-game">탐험 시작하기</button>
+            </div>
+          </div>
+
+          <!-- OVERLAY: Stage Clear Transition -->
+          <div class="screen-overlay" id="stage-clear-screen">
+            <div class="overlay-content">
+              <span class="stage-complete-title">STAGE COMPLETE</span>
+              <h2 id="stage-clear-title">입 ~ 식도 구간 통과!</h2>
+              <div class="clear-story-box" id="stage-clear-story">
+                <!-- Story filled dynamically -->
+              </div>
+              <button class="btn btn-next" id="btn-next-stage">다음 소화기관으로 ➔</button>
+            </div>
+          </div>
+
+          <!-- OVERLAY: Game Over -->
+          <div class="screen-overlay" id="game-over-screen">
+            <div class="overlay-content glow-red">
+              <h1 class="text-red">소화 실패 (게임 오버)</h1>
+              <p>영양소가 완전히 분해되지 못하고 체력이 모두 고갈되었습니다.</p>
+              <div class="educational-tip" id="game-over-tip">
+                <!-- Randomized educational trivia about digestion -->
+              </div>
+              <button class="btn btn-retry" id="btn-retry-stage">스테이지 다시 도전</button>
+            </div>
+          </div>
+
+          <!-- OVERLAY: Game Clear (Victory) -->
+          <div class="screen-overlay" id="victory-screen">
+            <div class="overlay-content glow-gold">
+              <span class="crown-emoji">🏆</span>
+              <h1>소화 흡수 대성공!</h1>
+              <h2>몸속 에너지로 변환되었습니다!</h2>
+              
+              <div class="victory-stats">
+                <div class="v-stat">
+                  <span class="v-label">총 소요 시간</span>
+                  <span class="v-value" id="final-time">02:35</span>
+                </div>
+                <div class="v-stat">
+                  <span class="v-label">남은 체력</span>
+                  <span class="v-value" id="final-hearts">❤️❤️❤️❤️❤️</span>
+                </div>
+              </div>
+
+              <div class="story-box success-story">
+                <h3>🧬 우리의 여행 기록</h3>
+                <p>
+                  <strong>녹말(100%)</strong>로 시작해 입에서 <strong>아밀레이스</strong>를 만나 <strong>엿당(50%)</strong>으로 1차 분해되었으며, 위속의 위산 위험을 헤치고 소장에 도달해 <strong>말테이스/수크레이스/락테이스</strong> 효소군을 만나 완벽한 <strong>포도당(25%)</strong> 분자를 이루었습니다! 이제 융털 상피세포를 거쳐 혈관을 통해 온몸에 영양을 공급합니다.
+                </p>
+              </div>
+
+              <button class="btn btn-restart" id="btn-restart-game">처음부터 다시 탐험하기</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer info -->
+    <footer class="game-footer">
+      <div class="footer-tip">
+        <strong>💡 과학 상식:</strong> <span id="dynamic-footer-tip">입안의 아밀레이스는 녹말을 단당류가 아닌 이당류인 엿당으로까지만 분해합니다.</span>
+      </div>
+      <div class="copyright">© 2026 소화기관 미로탐험 프로젝트</div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

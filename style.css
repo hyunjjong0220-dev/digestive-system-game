@@ -1,0 +1,678 @@
+/* -------------------------------------------------------------
+ * 소화기관 미로탐험: 영양소 변신 대작전 - Style System
+ * ------------------------------------------------------------- */
+
+/* 1. Global Reset & Variables */
+:root {
+  --bg-primary: #0a0c16;
+  --bg-secondary: #13172e;
+  --panel-bg: rgba(20, 25, 55, 0.65);
+  --border-glow: rgba(0, 168, 255, 0.2);
+  --text-main: #f0f3fa;
+  --text-muted: #8b9bb4;
+
+  /* Stage Theme Colors */
+  --color-s1: #ff7e8a; /* Mouth/Esophagus Pink */
+  --color-s1-glow: rgba(255, 126, 138, 0.4);
+  --color-s2: #4eff8a; /* Stomach Green */
+  --color-s2-glow: rgba(78, 255, 138, 0.4);
+  --color-s3: #4eacff; /* Small Intestine Blue */
+  --color-s3-glow: rgba(78, 172, 255, 0.4);
+  
+  /* Enzyme Potion Colors */
+  --potion-blue: #00e5ff;
+  --potion-green: #00e676;
+  --potion-purple: #d500f9;
+  --potion-yellow: #ffd600;
+  
+  --gold-glow: 0 0 25px rgba(255, 215, 0, 0.6);
+  --red-glow: 0 0 25px rgba(255, 78, 110, 0.6);
+  
+  --font-display: 'Outfit', 'Noto Sans KR', sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(19, 23, 46, 0.8) 0%, rgba(10, 12, 22, 1) 90.1%),
+    radial-gradient(circle at 80% 80%, rgba(20, 30, 80, 0.2) 0%, transparent 50%);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* 2. Main Wrapper Layout */
+.game-wrapper {
+  width: 1120px;
+  background: rgba(14, 18, 38, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(15px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Glowing Orbs */
+.game-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255, 126, 138, 0.15) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 3. Header Section */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 16px;
+  z-index: 1;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-accent {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #fff 30%, #ffcbd1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.stage-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-s1);
+  box-shadow: 0 0 10px var(--color-s1-glow);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  transition: var(--transition-smooth);
+}
+
+/* 4. Main Body Split */
+.game-main {
+  display: flex;
+  gap: 24px;
+  z-index: 1;
+}
+
+/* 5. Left Dashboard (HUD) */
+.game-dashboard {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.hud-card {
+  background: var(--panel-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hud-card h3 {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Hearts Life System */
+.hearts-container {
+  display: flex;
+  gap: 8px;
+}
+
+.heart-icon {
+  width: 26px;
+  height: 26px;
+  fill: #272c44;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.heart-icon.active {
+  fill: #ff4e6e;
+  filter: drop-shadow(0 0 6px rgba(255, 78, 110, 0.7));
+  animation: heartPulse 1.2s infinite alternate;
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.heart-icon.active:nth-child(2) { animation-delay: 0.15s; }
+.heart-icon.active:nth-child(3) { animation-delay: 0.3s; }
+.heart-icon.active:nth-child(4) { animation-delay: 0.45s; }
+.heart-icon.active:nth-child(5) { animation-delay: 0.6s; }
+
+/* Digestion Timeline Node System */
+.digestive-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.timeline-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.node-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #191e38;
+  border: 2px solid #2e365e;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+}
+
+.node-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.timeline-line {
+  width: 2px;
+  height: 20px;
+  background: #2e365e;
+  margin-right: auto;
+  margin-left: 18px;
+  transition: var(--transition-smooth);
+}
+
+/* Digestion Transformation Active States */
+.timeline-node.active .node-circle {
+  color: #fff;
+  background: radial-gradient(circle, #ff6b8b 0%, #d81b60 100%);
+  border-color: #ff6b8b;
+  box-shadow: 0 0 15px rgba(255, 107, 139, 0.6);
+  transform: scale(1.1);
+}
+.timeline-node.active .node-info {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Timeline Active Lines */
+.timeline-line.active {
+  background: linear-gradient(to bottom, #ff6b8b, #ffb300);
+}
+
+.timeline-node.active-stage2 .node-circle {
+  color: #fff;
+  background: radial-gradient(circle, #ffd54f 0%, #ff8f00 100%);
+  border-color: #ffb300;
+  box-shadow: 0 0 15px rgba(255, 179, 0, 0.6);
+  transform: scale(1.1);
+}
+
+.timeline-node.active-stage3 .node-circle {
+  color: #fff;
+  background: radial-gradient(circle, #4fc3f7 0%, #0288d1 100%);
+  border-color: #03a9f4;
+  box-shadow: 0 0 15px rgba(3, 169, 244, 0.6);
+  transform: scale(1.1);
+}
+
+/* Enzyme Inventory List */
+.enzyme-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enzyme-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: var(--transition-smooth);
+}
+
+.enzyme-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.3;
+  transition: var(--transition-smooth);
+}
+
+.enzyme-indicator.color-blue { background-color: var(--potion-blue); }
+.enzyme-indicator.color-green { background-color: var(--potion-green); }
+.enzyme-indicator.color-purple { background-color: var(--potion-purple); }
+.enzyme-indicator.color-yellow { background-color: var(--potion-yellow); }
+
+.enzyme-name {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-grow: 1;
+  transition: var(--transition-smooth);
+}
+
+.enzyme-status {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+/* Inventory Item Active State */
+.enzyme-item.active {
+  background: rgba(255, 255, 255, 0.06);
+}
+.enzyme-item.active .enzyme-indicator {
+  opacity: 1;
+  box-shadow: 0 0 10px currentColor;
+}
+.enzyme-item.active .enzyme-name {
+  color: #fff;
+  font-weight: 600;
+}
+.enzyme-item.active .enzyme-status {
+  background: rgba(0, 230, 118, 0.15);
+  color: #00e676;
+}
+
+/* Stats panel */
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.stat-label {
+  color: var(--text-muted);
+}
+.stat-value {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 6. Canvas & Screen Area */
+.game-screen-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.canvas-container {
+  width: 800px;
+  height: 600px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #0b0c14;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Screen Shake Effect for Hit reaction */
+.shake-element {
+  animation: screenShake 0.4s ease-in-out;
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 90% { transform: translate(-4px, 2px); }
+  20%, 80% { transform: translate(4px, -2px); }
+  30%, 70% { transform: translate(-2px, -4px); }
+  40%, 60% { transform: translate(3px, 3px); }
+  50% { transform: translate(-3px, 1px); }
+}
+
+/* 7. Overlay Panels (Title, Clear, Over, Victory) */
+.screen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 10, 24, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-out;
+  z-index: 10;
+  padding: 40px;
+}
+
+.screen-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-content {
+  background: rgba(18, 23, 50, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.screen-overlay.active .overlay-content {
+  transform: translateY(0) scale(1);
+}
+
+/* Overlay Glowing Themes */
+.overlay-content.glow-pink { border-color: rgba(255, 126, 138, 0.3); box-shadow: 0 15px 45px rgba(255, 126, 138, 0.15), 0 0 25px rgba(255, 126, 138, 0.05); }
+.overlay-content.glow-red { border-color: rgba(255, 78, 110, 0.3); box-shadow: var(--red-glow), 0 15px 45px rgba(255, 78, 110, 0.15); }
+.overlay-content.glow-gold { border-color: rgba(255, 215, 0, 0.3); box-shadow: var(--gold-glow), 0 15px 45px rgba(255, 215, 0, 0.1); }
+
+.overlay-content h1 {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: -5px;
+}
+
+.overlay-content h2 {
+  font-size: 18px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.story-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c9d1d9;
+  text-align: left;
+  width: 100%;
+}
+
+.story-box strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.warning-text {
+  color: #ffd54f;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.tutorial-box {
+  text-align: left;
+  width: 100%;
+}
+
+.tutorial-box h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.tutorial-box ul {
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tutorial-box li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.tutorial-box li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #ff6b8b;
+  font-size: 11px;
+}
+
+/* Button system */
+.btn {
+  background: linear-gradient(135deg, #ff4e7c 0%, #d81b60 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 36px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(216, 27, 96, 0.35);
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(216, 27, 96, 0.5), 0 0 10px rgba(255, 78, 124, 0.2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #00c853 0%, #009624 100%);
+  box-shadow: 0 4px 15px rgba(0, 150, 36, 0.35);
+}
+.btn-next:hover {
+  box-shadow: 0 6px 20px rgba(0, 150, 36, 0.5);
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, #ff5722 0%, #d84315 100%);
+  box-shadow: 0 4px 15px rgba(216, 67, 21, 0.35);
+}
+.btn-retry:hover {
+  box-shadow: 0 6px 20px rgba(216, 67, 21, 0.5);
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, #ffd600 0%, #ff8f00 100%);
+  box-shadow: 0 4px 15px rgba(255, 143, 0, 0.35);
+  color: #0b0c14;
+}
+.btn-restart:hover {
+  box-shadow: 0 6px 20px rgba(255, 143, 0, 0.5);
+}
+
+/* Stage Clear Layout */
+.stage-complete-title {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #00e676;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+}
+
+.clear-story-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  color: #c9d1d9;
+  line-height: 1.6;
+  width: 100%;
+}
+
+/* Game Over Text Colors */
+.text-red {
+  color: #ff4e6e;
+  text-shadow: 0 0 15px rgba(255, 78, 110, 0.3);
+}
+
+.educational-tip {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  background: rgba(255, 78, 110, 0.05);
+  border: 1px dashed rgba(255, 78, 110, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+/* Victory Screen styles */
+.crown-emoji {
+  font-size: 60px;
+  animation: floatEmoji 2s infinite alternate ease-in-out;
+}
+
+@keyframes floatEmoji {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.victory-stats {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.v-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px 24px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.v-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.v-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffd600;
+}
+
+.success-story {
+  border-color: rgba(255, 214, 0, 0.2);
+  background: rgba(255, 214, 0, 0.02);
+}
+
+/* 8. Footer Info */
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 14px;
+  z-index: 1;
+}
+
+.footer-tip {
+  font-size: 13px;
+  color: #adbac7;
+}
+
+.footer-tip strong {
+  color: #ffcbd1;
+}
+
+.copyright {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1160px) {
+  body {
+    padding: 10px;
+  }
+  .game-wrapper {
+    width: 100%;
+    max-width: 1120px;
+  }
+}
